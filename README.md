@@ -1,80 +1,97 @@
-# GitHub Stats for Home Assistant (`ha-github-stats`)
+# GitHub Stats for Home Assistant
 
-A configurable Home Assistant custom integration that collects rich repository analytics for any GitHub account — inspired by `Lean724Stats` — creating **one Account device**, **one Device per Repository**, and bundling a **GitHub Sankey** Lovelace card (`Total Downloads → Repositories → Release Versions`).
+[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+[![GitHub Release](https://img.shields.io/github/v/release/Lean724/ha-github-stats)](https://github.com/Lean724/ha-github-stats/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Features
-
-- **Flexible Account Setup (UI ConfigFlow):** Enter any GitHub username (e.g. `Lean724`, `@Lean724`) or full profile URL (`https://github.com/Lean724`) and an optional Personal Access Token (PAT).
-- **Efficient GraphQL + REST Collector:**
-  - **With a token:** Paginated GraphQL queries fetch profile, commits, stars, forks, watchers, PRs (open / merged / closed / total), issues (open / closed / total), discussions, releases, and per-asset download counts in minimal requests. Optionally enriches repositories with **GitHub Actions** health and **14-day Traffic** statistics (degrades gracefully if the token lacks push/admin permissions).
-  - **Without a token:** Automatic public REST fallback (60 req/h limit; private repos, PR/Issue totals, Discussions, and Traffic require a token).
-- **Device-per-Repository Model (Option B):**
-  - **Account Device (`GitHub: <user>`):** `Overview`, `Repositories`, `Total downloads`, `Total stars`, `Total forks`, `Total commits`, `Open pull requests`, `Open issues`, `Followers`, `API rate limit remaining` (diagnostic), and a `Refresh` button.
-  - **Repository Device (`<user>/<repo>`):**
-    - Enabled by default: `Overview` (with all flat attributes + `releases_downloads`), `Commits`, `Downloads`, `Stars`, `Open pull requests`, `Open issues`, `Actions status` (when enabled), and `Views (14d)` (when enabled).
-    - Disabled by default (enable individually for long-term statistics/graphs): `Merged PRs`, `Closed PRs`, `Total PRs`, `Closed issues`, `Total issues`, `Forks`, `Watchers`, `Releases`, `Open discussions`, `Actions success rate`, `Unique visitors (14d)`, `Clones (14d)`, `Unique cloners (14d)`.
-- **Configurable Options (`OptionsFlow`):**
-  - Polling interval in hours (**24 h default**, configurable 1–168 h) plus instant `github_stats.refresh` service and `Refresh` button.
-  - Toggle private repositories, GitHub Actions, and 14-day Traffic.
-  - Exclude forks, exclude archived repos, or track only a comma-separated allowlist of repositories.
-  - Automatic cleanup of stale repository devices when excluded or removed.
-- **Bundled Lovelace Card (`github-sankey-card`):**
-  - Automatically registered at `/github_stats/github-sankey-card.js`.
-  - Visualizes **Total Downloads → Repositories → Release Versions** (or 2-column mode).
-  - Full `ha-form` visual editor, hover highlights, container-query responsiveness, Home Assistant Sections `getGridOptions()`, and standard `tap_action` / `double_tap_action` / `hold_action` support.
-- **10 Languages Included:** `en`, `es`, `zh-Hans`, `de`, `it`, `fr`, `pt`, `ru`, `pl`, `nl`.
-
-## Installation
-
-### Via HACS (Custom Repository)
-
-1. Open **HACS → Integrations → ⋮ → Custom repositories**.
-2. Add this repository URL with category **Integration**.
-3. Install **GitHub Stats** and restart Home Assistant.
-4. Go to **Settings → Devices & Services → Add Integration → GitHub Stats**.
-
-### Manual
-
-Copy `custom_components/github_stats` into your Home Assistant `config/custom_components/` directory and restart Home Assistant.
-
-## Bundled Card: GitHub Sankey
+Turn your Home Assistant dashboard into a live command center for your GitHub repositories. Track downloads, stars, commits, pull requests, issues, Actions health, and 14-day traffic — all automatically discovered from a single GitHub username.
 
 ![GitHub Sankey Card](images/github-sankey-card.jpg)
 
-Add it from the dashboard card picker (**GitHub Sankey**) or with YAML:
+## Why GitHub Stats?
+
+- **Zero manual repo-by-repo setup:** Enter your GitHub username (or profile URL) once and every repository is automatically added as its own device.
+- **Built for open-source maintainers & creators:** Track release downloads per version, stars, forks, commits, open PRs & issues, GitHub Actions status, and 14-day views/clones in one place.
+- **Includes the GitHub Sankey card:** Visualize where your downloads come from — from **Account Total → Repositories → Release Versions** — right out of the box, with a full visual editor.
+- **Clean by default, deep when you need it:** Essential sensors are ready immediately, while extra historical metrics stay tucked away until you enable them.
+- **Automation-ready:** Trigger notifications when you get a new star, a workflow fails, a PR opens, or a release hits a download milestone.
+- **10 languages supported:** English, Español, 简体中文, Deutsch, Italiano, Français, Português, Русский, Polski, and Nederlands.
+
+---
+
+## Included Dashboard Card: GitHub Sankey
+
+No separate install required — **GitHub Sankey** is automatically added to your Home Assistant card picker.
+
+- **Choose your depth:** Switch between **2 levels** (*Total → Repositories*) or **3 levels** (*Total → Repositories → Versions*).
+- **Filter what matters:** Focus on specific repositories or hide ones you don't want to display directly from the visual editor.
+- **Interactive:** Hover any flow for exact download counts and percentages, or tap a repository to open its details.
 
 ```yaml
 type: custom:github-sankey-card
 entity: sensor.github_lean724_overview
 title: GitHub Downloads
-levels: 3 # 2 = Total → Repositories, 3 = Total → Repositories → Versions
-hide_zero_downloads: true
+levels: 3 # 2 = Total → Repositories | 3 = Total → Repositories → Versions
+color_scheme: github # github, ocean, vibrant, monochrome
 max_repos: 8
 max_releases_per_repo: 4
-color_scheme: github
-# Optional repository filtering:
-repositories: [] # Leave empty to include all repositories
-exclude_repositories: []
 ```
 
-### Card Options
+---
 
-- `levels`: `2` (**Total → Repositories**) or `3` (**Total → Repositories → Versions**, default). Also supports legacy `show_versions: false`.
-- `repositories`: Optional allowlist of repository names (array or comma-separated string) to show only specific repositories.
-- `exclude_repositories`: Optional blocklist of repository names to hide from the diagram.
-- `hide_zero_downloads`: Hide repositories with `0` release downloads (default `true`).
-- `max_repos` / `max_releases_per_repo`: Group remaining repositories or versions into **Other**.
-- `color_scheme`: `github`, `ocean`, `vibrant`, or `monochrome`.
+## What You Get in Home Assistant
 
-## Example Dashboards (No Custom Card Required)
+### Account Summary Device
+Track your overall GitHub footprint at a glance:
+- **Totals:** Repositories, Downloads, Stars, Forks, Commits, Open PRs, Open Issues, Followers
+- **Instant Refresh button** (plus `github_stats.refresh` action for automations)
 
-### Native Markdown Table
+### One Device per Repository
+Every repository gets its own organized device with:
+- **Ready out of the box:** Overview, Downloads (with per-release breakdown), Commits, Stars, Open PRs, Open Issues, GitHub Actions status, and 14-day Views.
+- **Optional extra sensors** (enable any time in Home Assistant): Merged/Closed/Total PRs, Closed/Total Issues, Forks, Watchers, Releases, Open Discussions, Actions success rate, Unique visitors, Clones, and Unique cloners.
+
+---
+
+## Quick Setup
+
+### 1. Install via HACS
+1. Open **HACS → Integrations**.
+2. Search for **GitHub Stats** *(or add `https://github.com/Lean724/ha-github-stats` as a custom repository while pending inclusion)*.
+3. Install and restart Home Assistant.
+
+### 2. Connect Your Account
+1. Go to **Settings → Devices & Services → Add Integration**.
+2. Search for **GitHub Stats**.
+3. Enter your **GitHub username or profile URL** (e.g. `Lean724` or `https://github.com/Lean724`).
+4. *(Recommended)* Paste a **GitHub Personal Access Token** to unlock higher API limits, full PR/issue totals, private repositories, and 14-day traffic stats.
+
+### 3. Customize Anytime
+From the integration's **Configure** menu you can adjust:
+- Refresh interval (**24 hours** by default, customizable from 1 to 168 hours)
+- Private repositories, GitHub Actions, and 14-day Traffic toggles
+- Exclude forks, exclude archived repos, or track only specific repositories
+
+---
+
+## Automation Ideas
+
+- **Workflow failure alert:** Notify your phone when a repository's `Actions status` changes to `failure`.
+- **Release milestone:** Celebrate when `Total downloads` crosses 500, 1,000, or 10,000.
+- **Community pulse:** Send a daily summary of `Open pull requests` and `Open issues` across all your projects.
+
+---
+
+## Bonus Dashboard Snippets
+
+<details>
+<summary>Native Markdown Repository Table (no extra cards needed)</summary>
 
 ```yaml
 type: markdown
 title: GitHub Repositories
 content: |
-  | Repo | Downloads | Stars | Commits | Open PRs | Open Issues |
+  | Repository | Downloads | Stars | Commits | Open PRs | Open Issues |
   |---|---:|---:|---:|---:|---:|
   {% for s in states.sensor
      | selectattr('attributes.username', 'defined')
@@ -85,7 +102,10 @@ content: |
   {% endfor %}
 ```
 
-### `flex-table-card` + `auto-entities` (HACS)
+</details>
+
+<details>
+<summary>Sortable Table with flex-table-card + auto-entities (HACS)</summary>
 
 ```yaml
 type: custom:auto-entities
@@ -116,28 +136,8 @@ card:
       data: actions_status
 ```
 
-## Service: `github_stats.refresh`
-
-```yaml
-service: github_stats.refresh
-data: {} # Optional: entry_id to refresh a single account
-```
-
-## Development & Testing
-
-```bash
-# Backend tests
-pip install -r requirements-test.txt
-pytest -v
-
-# Frontend card build & verification
-cd frontend
-npm install
-npm run typecheck
-npm run build
-npm test
-```
+</details>
 
 ## License
 
-MIT License
+MIT License — see [LICENSE](LICENSE).
