@@ -204,17 +204,58 @@ try {
     600
   );
 
-  // 2-column mode
+  // 2-column mode via legacy show_versions: false
   const cfg2 = typesMod.normalizeConfig({
     type: 'custom:github-sankey-card',
     show_versions: false,
   });
+  assert.equal(cfg2.levels, 2);
   const layout2 = layoutMod.buildSankeyLayout(discovered.repos, cfg2, {
     totalLabel: 'Total downloads',
     otherLabel: 'Other',
   });
   assert.equal(layout2.columns, 2);
   assert.equal(layout2.nodes.filter((n) => n.column === 2).length, 0);
+
+  // Explicit levels: '2' string (from ha-form select)
+  const cfgLevelStr = typesMod.normalizeConfig({
+    type: 'custom:github-sankey-card',
+    levels: '2',
+  });
+  assert.equal(cfgLevelStr.levels, 2);
+  assert.equal(cfgLevelStr.show_versions, false);
+
+  // Repository allowlist (comma-separated string & array)
+  const cfgInclude = typesMod.normalizeConfig({
+    type: 'custom:github-sankey-card',
+    levels: 3,
+    repositories: 'repo-a, Lean724/repo-c',
+  });
+  const layoutInclude = layoutMod.buildSankeyLayout(discovered.repos, cfgInclude, {
+    totalLabel: 'Total downloads',
+    otherLabel: 'Other',
+  });
+  assert.equal(layoutInclude.totalDownloads, 700);
+  assert.deepEqual(
+    layoutInclude.nodes.filter((n) => n.column === 1).map((n) => n.label),
+    ['repo-a', 'repo-c']
+  );
+
+  // Repository exclude blocklist
+  const cfgExclude = typesMod.normalizeConfig({
+    type: 'custom:github-sankey-card',
+    levels: 2,
+    exclude_repositories: ['repo-a'],
+  });
+  const layoutExclude = layoutMod.buildSankeyLayout(discovered.repos, cfgExclude, {
+    totalLabel: 'Total downloads',
+    otherLabel: 'Other',
+  });
+  assert.equal(layoutExclude.totalDownloads, 400);
+  assert.deepEqual(
+    layoutExclude.nodes.filter((n) => n.column === 1).map((n) => n.label),
+    ['repo-b', 'repo-c']
+  );
 
   // Unavailable string guard
   assert.equal(layoutMod.toFiniteNumber('unavailable'), null);

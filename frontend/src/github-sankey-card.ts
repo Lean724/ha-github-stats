@@ -14,6 +14,7 @@ import {
 import { localize, resolveLanguage, toIntlLocale } from './localize/localize.js';
 import {
   normalizeConfig,
+  resolveLevels,
   type ActionTargetConfig,
   type GitHubSankeyCardConfig,
   type HomeAssistant,
@@ -21,7 +22,7 @@ import {
 } from './types.js';
 
 export function computeGridOptions(config?: Partial<GitHubSankeyCardConfig>) {
-  const showVersions = config?.show_versions !== false;
+  const showVersions = resolveLevels(config ?? {}) === 3;
   return {
     columns: 12,
     min_columns: showVersions ? 6 : 4,
@@ -76,6 +77,7 @@ export class GitHubSankeyCard extends LitElement {
     return {
       type: 'custom:github-sankey-card',
       entity: stubEntity,
+      levels: 3,
       show_versions: true,
       hide_zero_downloads: true,
       max_repos: 8,
@@ -92,7 +94,7 @@ export class GitHubSankeyCard extends LitElement {
   }
 
   public getCardSize(): number {
-    return this._config?.show_versions !== false ? 5 : 4;
+    return this._config?.levels === 2 ? 4 : 5;
   }
 
   public getGridOptions() {

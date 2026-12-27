@@ -243,19 +243,32 @@ export function buildSankeyLayout(
   const nodeGap = 10;
   const palette = PALETTES[config.color_scheme] ?? PALETTES.github;
 
+  const includeSet = new Set(config.repositories.map((r) => r.toLowerCase()));
+  const excludeSet = new Set(config.exclude_repositories.map((r) => r.toLowerCase()));
+
+  let scopedRepos = reposInput;
+  if (includeSet.size > 0) {
+    scopedRepos = scopedRepos.filter((r) => includeSet.has(r.repoName.toLowerCase()));
+  }
+  if (excludeSet.size > 0) {
+    scopedRepos = scopedRepos.filter((r) => !excludeSet.has(r.repoName.toLowerCase()));
+  }
+
   const filtered = config.hide_zero_downloads
-    ? reposInput.filter((r) => r.downloads > 0)
-    : reposInput.filter((r) => r.downloads >= 0);
+    ? scopedRepos.filter((r) => r.downloads > 0)
+    : scopedRepos.filter((r) => r.downloads >= 0);
 
   const positiveRepos = filtered.filter((r) => r.downloads > 0);
   const totalDownloads = positiveRepos.reduce((sum, r) => sum + r.downloads, 0);
+
+  const wantsVersions = config.levels === 3;
 
   if (totalDownloads <= 0 || positiveRepos.length === 0) {
     return {
       width,
       height: 220,
       totalDownloads: 0,
-      columns: config.show_versions ? 3 : 2,
+      columns: wantsVersions ? 3 : 2,
       nodes: [],
       links: [],
     };
@@ -333,7 +346,7 @@ export function buildSankeyLayout(
         downloads: otherDl,
         color: palette.other,
         isOther: true,
-        releases: config.show_versions
+        releases: wantsVersions
           ? [
               {
                 id: 'rel:__other__:other',
@@ -348,7 +361,7 @@ export function buildSankeyLayout(
   }
 
   const showVersions =
-    config.show_versions && groupedRepos.some((r) => r.releases.length > 0);
+    wantsVersions && groupedRepos.some((r) => r.releases.length > 0);
   const columns = showVersions ? 3 : 2;
 
   const totalReleaseCount = showVersions

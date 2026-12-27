@@ -39,18 +39,32 @@ Copy `custom_components/github_stats` into your Home Assistant `config/custom_co
 
 ## Bundled Card: GitHub Sankey
 
+![GitHub Sankey Card](images/github-sankey-card.jpg)
+
 Add it from the dashboard card picker (**GitHub Sankey**) or with YAML:
 
 ```yaml
 type: custom:github-sankey-card
 entity: sensor.github_lean724_overview
 title: GitHub Downloads
-show_versions: true
+levels: 3 # 2 = Total → Repositories, 3 = Total → Repositories → Versions
 hide_zero_downloads: true
 max_repos: 8
 max_releases_per_repo: 4
 color_scheme: github
+# Optional repository filtering:
+repositories: [] # Leave empty to include all repositories
+exclude_repositories: []
 ```
+
+### Card Options
+
+- `levels`: `2` (**Total → Repositories**) or `3` (**Total → Repositories → Versions**, default). Also supports legacy `show_versions: false`.
+- `repositories`: Optional allowlist of repository names (array or comma-separated string) to show only specific repositories.
+- `exclude_repositories`: Optional blocklist of repository names to hide from the diagram.
+- `hide_zero_downloads`: Hide repositories with `0` release downloads (default `true`).
+- `max_repos` / `max_releases_per_repo`: Group remaining repositories or versions into **Other**.
+- `color_scheme`: `github`, `ocean`, `vibrant`, or `monochrome`.
 
 ## Example Dashboards (No Custom Card Required)
 
