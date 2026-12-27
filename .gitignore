@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend build artifacts (compiled bundle inside custom_components is tracked)
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

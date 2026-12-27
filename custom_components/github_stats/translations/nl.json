@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GitHub Stats verbinden",
+        "description": "Voer een GitHub-gebruikersnaam (of profiel-URL) in en optioneel een Personal Access Token voor GraphQL-statistieken, hogere limieten, privérepository's en verkeersstatistieken.",
+        "data": {
+          "username": "GitHub-gebruikersnaam of URL",
+          "token": "GitHub API-token (optioneel)",
+          "include_private": "Privérepository's opnemen",
+          "include_actions": "GitHub Actions-status ophalen",
+          "include_traffic": "Verkeersstatistieken (14 dagen) ophalen",
+          "scan_interval": "Update-interval (uren)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "GitHub Stats opnieuw verifiëren",
+        "description": "Je GitHub API-token voor {username} is niet meer geldig. Voer een nieuw token in of laat leeg voor publieke REST-limieten.",
+        "data": {
+          "token": "GitHub API-token"
+        }
+      }
+    },
+    "error": {
+      "invalid_username": "Ongeldige GitHub-gebruikersnaam of URL.",
+      "invalid_auth": "Ongeldig of verlopen GitHub API-token.",
+      "user_not_found": "GitHub-gebruiker niet gevonden.",
+      "rate_limit": "GitHub API-limiet overschreden. Probeer later opnieuw of configureer een token.",
+      "cannot_connect": "Kan geen verbinding maken met de GitHub API."
+    },
+    "abort": {
+      "already_configured": "Dit GitHub-account is al geconfigureerd.",
+      "reauth_successful": "GitHub-token succesvol bijgewerkt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "GitHub Stats-opties",
+        "description": "Pas het update-interval, optionele statistieken en repositoryfilters aan.",
+        "data": {
+          "scan_interval": "Update-interval (uren)",
+          "include_private": "Privérepository's opnemen",
+          "include_actions": "GitHub Actions-status ophalen",
+          "include_traffic": "Verkeersstatistieken (14 dagen) ophalen",
+          "exclude_forks": "Geforkte repository's uitsluiten",
+          "exclude_archived": "Gearchiveerde repository's uitsluiten",
+          "repositories": "Alleen specifieke repository's volgen (kommagescheiden)"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "GitHub Stats vernieuwen",
+      "description": "Start een directe vernieuwing van de GitHub-statistieken voor een of alle geconfigureerde accounts.",
+      "fields": {
+        "entry_id": {
+          "name": "Configuratie-item-ID",
+          "description": "Optioneel ID van het account om te vernieuwen. Indien leeg worden alle accounts vernieuwd."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": { "name": "Vernieuwen" }
+    },
+    "sensor": {
+      "account_overview": { "name": "Overzicht" },
+      "total_repos": { "name": "Repository's" },
+      "total_downloads": { "name": "Totaal downloads" },
+      "total_stars": { "name": "Totaal sterren" },
+      "total_forks": { "name": "Totaal forks" },
+      "total_commits": { "name": "Totaal commits" },
+      "account_open_prs": { "name": "Open pull requests" },
+      "account_open_issues": { "name": "Open issues" },
+      "followers": { "name": "Volgers" },
+      "rate_limit_remaining": { "name": "Resterende API-limiet" },
+      "repo_overview": { "name": "Overzicht" },
+      "commits": { "name": "Commits" },
+      "downloads": { "name": "Downloads" },
+      "stars": { "name": "Sterren" },
+      "open_prs": { "name": "Open pull requests" },
+      "open_issues": { "name": "Open issues" },
+      "actions_status": { "name": "Actions-status" },
+      "views_14d": { "name": "Weergaven (14d)" },
+      "merged_prs": { "name": "Samengevoegde PR's" },
+      "closed_prs": { "name": "Gesloten PR's" },
+      "total_prs": { "name": "Totaal PR's" },
+      "closed_issues": { "name": "Gesloten issues" },
+      "total_issues": { "name": "Totaal issues" },
+      "forks": { "name": "Forks" },
+      "watchers": { "name": "Volgers" },
+      "releases_count": { "name": "Releases" },
+      "open_discussions": { "name": "Open discussies" },
+      "actions_success_rate": { "name": "Actions-slagingspercentage" },
+      "unique_visitors_14d": { "name": "Unieke bezoekers (14d)" },
+      "clones_14d": { "name": "Klonen (14d)" },
+      "unique_cloners_14d": { "name": "Unieke kloners (14d)" }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect GitHub Stats",
+        "description": "Enter a GitHub username (or profile URL) and optionally a Personal Access Token for GraphQL metrics, higher rate limits, private repositories, and traffic statistics.",
+        "data": {
+          "username": "GitHub username or URL",
+          "token": "GitHub API Token (optional)",
+          "include_private": "Include private repositories",
+          "include_actions": "Fetch GitHub Actions health",
+          "include_traffic": "Fetch 14-day traffic statistics",
+          "scan_interval": "Update interval (hours)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate GitHub Stats",
+        "description": "Your GitHub API token for {username} is no longer valid. Enter a new token or leave empty to fall back to public REST limits.",
+        "data": {
+          "token": "GitHub API Token"
+        }
+      }
+    },
+    "error": {
+      "invalid_username": "Invalid GitHub username or URL.",
+      "invalid_auth": "Invalid or expired GitHub API token.",
+      "user_not_found": "GitHub user not found.",
+      "rate_limit": "GitHub API rate limit exceeded. Try again later or configure a token.",
+      "cannot_connect": "Unable to connect to the GitHub API."
+    },
+    "abort": {
+      "already_configured": "This GitHub account is already configured.",
+      "reauth_successful": "GitHub token updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "GitHub Stats options",
+        "description": "Adjust polling interval, optional metrics, and repository filters.",
+        "data": {
+          "scan_interval": "Update interval (hours)",
+          "include_private": "Include private repositories",
+          "include_actions": "Fetch GitHub Actions health",
+          "include_traffic": "Fetch 14-day traffic statistics",
+          "exclude_forks": "Exclude forked repositories",
+          "exclude_archived": "Exclude archived repositories",
+          "repositories": "Only track specific repositories (comma-separated)"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Refresh GitHub Stats",
+      "description": "Trigger an immediate refresh of GitHub statistics for one or all configured accounts.",
+      "fields": {
+        "entry_id": {
+          "name": "Config entry ID",
+          "description": "Optional config entry ID to refresh. If omitted, all accounts are refreshed."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": { "name": "Refresh" }
+    },
+    "sensor": {
+      "account_overview": { "name": "Overview" },
+      "total_repos": { "name": "Repositories" },
+      "total_downloads": { "name": "Total downloads" },
+      "total_stars": { "name": "Total stars" },
+      "total_forks": { "name": "Total forks" },
+      "total_commits": { "name": "Total commits" },
+      "account_open_prs": { "name": "Open pull requests" },
+      "account_open_issues": { "name": "Open issues" },
+      "followers": { "name": "Followers" },
+      "rate_limit_remaining": { "name": "API rate limit remaining" },
+      "repo_overview": { "name": "Overview" },
+      "commits": { "name": "Commits" },
+      "downloads": { "name": "Downloads" },
+      "stars": { "name": "Stars" },
+      "open_prs": { "name": "Open pull requests" },
+      "open_issues": { "name": "Open issues" },
+      "actions_status": { "name": "Actions status" },
+      "views_14d": { "name": "Views (14d)" },
+      "merged_prs": { "name": "Merged pull requests" },
+      "closed_prs": { "name": "Closed pull requests" },
+      "total_prs": { "name": "Total pull requests" },
+      "closed_issues": { "name": "Closed issues" },
+      "total_issues": { "name": "Total issues" },
+      "forks": { "name": "Forks" },
+      "watchers": { "name": "Watchers" },
+      "releases_count": { "name": "Releases" },
+      "open_discussions": { "name": "Open discussions" },
+      "actions_success_rate": { "name": "Actions success rate" },
+      "unique_visitors_14d": { "name": "Unique visitors (14d)" },
+      "clones_14d": { "name": "Clones (14d)" },
+      "unique_cloners_14d": { "name": "Unique cloners (14d)" }
+    }
+  }
+}

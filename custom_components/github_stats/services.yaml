@@ -1,0 +1,6 @@
+refresh:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        text:

@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Połącz GitHub Stats",
+        "description": "Wprowadź nazwę użytkownika GitHub (lub URL profilu) i opcjonalnie Personal Access Token dla metryk GraphQL, wyższych limitów, repozytoriów prywatnych i statystyk ruchu.",
+        "data": {
+          "username": "Nazwa użytkownika lub URL GitHub",
+          "token": "Token API GitHub (opcjonalnie)",
+          "include_private": "Uwzględnij prywatne repozytoria",
+          "include_actions": "Pobieraj stan GitHub Actions",
+          "include_traffic": "Pobieraj statystyki ruchu (14 dni)",
+          "scan_interval": "Interwał aktualizacji (godziny)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ponowne uwierzytelnianie GitHub Stats",
+        "description": "Twój token API GitHub dla {username} wygasł. Wprowadź nowy token lub zostaw puste dla publicznego limitu REST.",
+        "data": {
+          "token": "Token API GitHub"
+        }
+      }
+    },
+    "error": {
+      "invalid_username": "Nieprawidłowa nazwa użytkownika lub URL GitHub.",
+      "invalid_auth": "Nieprawidłowy lub wygasły token API GitHub.",
+      "user_not_found": "Nie znaleziono użytkownika GitHub.",
+      "rate_limit": "Przekroczono limit API GitHub. Spróbuj później lub skonfiguruj token.",
+      "cannot_connect": "Nie można połączyć się z API GitHub."
+    },
+    "abort": {
+      "already_configured": "To konto GitHub jest już skonfigurowane.",
+      "reauth_successful": "Token GitHub został pomyślnie zaktualizowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje GitHub Stats",
+        "description": "Dostosuj interwał aktualizacji, opcjonalne metryki i filtry repozytoriów.",
+        "data": {
+          "scan_interval": "Interwał aktualizacji (godziny)",
+          "include_private": "Uwzględnij prywatne repozytoria",
+          "include_actions": "Pobieraj stan GitHub Actions",
+          "include_traffic": "Pobieraj statystyki ruchu (14 dni)",
+          "exclude_forks": "Wyklucz forki",
+          "exclude_archived": "Wyklucz zarchiwizowane repozytoria",
+          "repositories": "Śledź tylko wybrane repozytoria (oddzielone przecinkami)"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Odśwież GitHub Stats",
+      "description": "Natychmiastowo odśwież statystyki GitHub dla jednego lub wszystkich skonfigurowanych kont.",
+      "fields": {
+        "entry_id": {
+          "name": "ID wpisu konfiguracji",
+          "description": "Opcjonalne ID konta do odświeżenia. Jeśli pominięte, wszystkie konta zostaną odświeżone."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": { "name": "Odśwież" }
+    },
+    "sensor": {
+      "account_overview": { "name": "Przegląd" },
+      "total_repos": { "name": "Repozytoria" },
+      "total_downloads": { "name": "Łączne pobrania" },
+      "total_stars": { "name": "Łączne gwiazdki" },
+      "total_forks": { "name": "Łączne forki" },
+      "total_commits": { "name": "Łączne commity" },
+      "account_open_prs": { "name": "Otwarte PR" },
+      "account_open_issues": { "name": "Otwarte zgłoszenia" },
+      "followers": { "name": "Obserwujący" },
+      "rate_limit_remaining": { "name": "Pozostały limit API" },
+      "repo_overview": { "name": "Przegląd" },
+      "commits": { "name": "Commity" },
+      "downloads": { "name": "Pobrania" },
+      "stars": { "name": "Gwiazdki" },
+      "open_prs": { "name": "Otwarte PR" },
+      "open_issues": { "name": "Otwarte zgłoszenia" },
+      "actions_status": { "name": "Status Actions" },
+      "views_14d": { "name": "Wyświetlenia (14d)" },
+      "merged_prs": { "name": "Scalone PR" },
+      "closed_prs": { "name": "Zamknięte PR" },
+      "total_prs": { "name": "Łącznie PR" },
+      "closed_issues": { "name": "Zamknięte zgłoszenia" },
+      "total_issues": { "name": "Łącznie zgłoszeń" },
+      "forks": { "name": "Forki" },
+      "watchers": { "name": "Obserwatorzy" },
+      "releases_count": { "name": "Wydania" },
+      "open_discussions": { "name": "Otwarte dyskusje" },
+      "actions_success_rate": { "name": "Skuteczność Actions" },
+      "unique_visitors_14d": { "name": "Unikalni odwiedzający (14d)" },
+      "clones_14d": { "name": "Klony (14d)" },
+      "unique_cloners_14d": { "name": "Unikalni klonujący (14d)" }
+    }
+  }
+}

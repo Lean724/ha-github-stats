@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接 GitHub Stats",
+        "description": "输入 GitHub 用户名（或个人主页链接），并可选择提供个人访问令牌以获取 GraphQL 指标、更高的 API 限额、私有仓库及流量统计。",
+        "data": {
+          "username": "GitHub 用户名或链接",
+          "token": "GitHub API 令牌（可选）",
+          "include_private": "包含私有仓库",
+          "include_actions": "获取 GitHub Actions 状态",
+          "include_traffic": "获取 14 天流量统计",
+          "scan_interval": "更新间隔（小时）"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新验证 GitHub Stats",
+        "description": "{username} 的 GitHub API 令牌已失效。请输入新令牌，或留空以退回公共 REST 限额。",
+        "data": {
+          "token": "GitHub API 令牌"
+        }
+      }
+    },
+    "error": {
+      "invalid_username": "无效的 GitHub 用户名或链接。",
+      "invalid_auth": "GitHub API 令牌无效或已过期。",
+      "user_not_found": "未找到该 GitHub 用户。",
+      "rate_limit": "超出 GitHub API 请求限额。请稍后再试或配置令牌。",
+      "cannot_connect": "无法连接到 GitHub API。"
+    },
+    "abort": {
+      "already_configured": "此 GitHub 账号已配置。",
+      "reauth_successful": "GitHub 令牌更新成功。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "GitHub Stats 选项",
+        "description": "调整轮询间隔、可选指标及仓库筛选条件。",
+        "data": {
+          "scan_interval": "更新间隔（小时）",
+          "include_private": "包含私有仓库",
+          "include_actions": "获取 GitHub Actions 状态",
+          "include_traffic": "获取 14 天流量统计",
+          "exclude_forks": "排除 Fork 仓库",
+          "exclude_archived": "排除已归档仓库",
+          "repositories": "仅跟踪指定仓库（逗号分隔）"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "刷新 GitHub Stats",
+      "description": "立即刷新一个或所有已配置账户的 GitHub 统计信息。",
+      "fields": {
+        "entry_id": {
+          "name": "配置项 ID",
+          "description": "可选的要刷新的配置项 ID。留空则刷新全部账户。"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": { "name": "刷新" }
+    },
+    "sensor": {
+      "account_overview": { "name": "概览" },
+      "total_repos": { "name": "仓库数" },
+      "total_downloads": { "name": "总下载量" },
+      "total_stars": { "name": "总星标数" },
+      "total_forks": { "name": "总 Fork 数" },
+      "total_commits": { "name": "总提交数" },
+      "account_open_prs": { "name": "开放的 PR" },
+      "account_open_issues": { "name": "开放的 Issue" },
+      "followers": { "name": "关注者" },
+      "rate_limit_remaining": { "name": "剩余 API 限额" },
+      "repo_overview": { "name": "概览" },
+      "commits": { "name": "提交数" },
+      "downloads": { "name": "下载量" },
+      "stars": { "name": "星标数" },
+      "open_prs": { "name": "开放的 PR" },
+      "open_issues": { "name": "开放的 Issue" },
+      "actions_status": { "name": "Actions 状态" },
+      "views_14d": { "name": "浏览量（14天）" },
+      "merged_prs": { "name": "已合并 PR" },
+      "closed_prs": { "name": "已关闭 PR" },
+      "total_prs": { "name": "PR 总数" },
+      "closed_issues": { "name": "已关闭 Issue" },
+      "total_issues": { "name": "Issue 总数" },
+      "forks": { "name": "Fork 数" },
+      "watchers": { "name": "关注数" },
+      "releases_count": { "name": "发布版本数" },
+      "open_discussions": { "name": "开放的讨论" },
+      "actions_success_rate": { "name": "Actions 成功率" },
+      "unique_visitors_14d": { "name": "独立访客（14天）" },
+      "clones_14d": { "name": "克隆次数（14天）" },
+      "unique_cloners_14d": { "name": "独立克隆者（14天）" }
+    }
+  }
+}

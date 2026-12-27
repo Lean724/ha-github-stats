@@ -1,0 +1,14 @@
+{
+  "domain": "github_stats",
+  "name": "GitHub Stats",
+  "after_dependencies": ["frontend"],
+  "codeowners": ["@Lean724"],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/Lean724/ha-github-stats",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Lean724/ha-github-stats/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Подключить GitHub Stats",
+        "description": "Введите имя пользователя GitHub (или URL профиля) и при желании Personal Access Token для метрик GraphQL, повышенных лимитов, приватных репозиториев и статистики трафика.",
+        "data": {
+          "username": "Имя пользователя или URL GitHub",
+          "token": "Токен API GitHub (необязательно)",
+          "include_private": "Включать приватные репозитории",
+          "include_actions": "Получать статус GitHub Actions",
+          "include_traffic": "Получать статистику трафика (14 дней)",
+          "scan_interval": "Интервал обновления (часы)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Повторная аутентификация GitHub Stats",
+        "description": "Токен API GitHub для {username} недействителен. Введите новый токен или оставьте поле пустым для публичного режима REST.",
+        "data": {
+          "token": "Токен API GitHub"
+        }
+      }
+    },
+    "error": {
+      "invalid_username": "Недопустимое имя пользователя или URL GitHub.",
+      "invalid_auth": "Недействительный или истекший токен API GitHub.",
+      "user_not_found": "Пользователь GitHub не найден.",
+      "rate_limit": "Превышен лимит запросов GitHub API. Попробуйте позже или укажите токен.",
+      "cannot_connect": "Не удалось подключиться к GitHub API."
+    },
+    "abort": {
+      "already_configured": "Этот аккаунт GitHub уже настроен.",
+      "reauth_successful": "Токен GitHub успешно обновлен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Настройки GitHub Stats",
+        "description": "Настройте интервал опроса, дополнительные метрики и фильтры репозиториев.",
+        "data": {
+          "scan_interval": "Интервал обновления (часы)",
+          "include_private": "Включать приватные репозитории",
+          "include_actions": "Получать статус GitHub Actions",
+          "include_traffic": "Получать статистику трафика (14 дней)",
+          "exclude_forks": "Исключить форки",
+          "exclude_archived": "Исключить архивные репозитории",
+          "repositories": "Отслеживать только указанные репозитории (через запятую)"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Обновить GitHub Stats",
+      "description": "Запустить немедленное обновление статистики GitHub для одного или всех аккаунтов.",
+      "fields": {
+        "entry_id": {
+          "name": "ID записи конфигурации",
+          "description": "Необязательный ID аккаунта для обновления. Если не указан, обновляются все."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": { "name": "Обновить" }
+    },
+    "sensor": {
+      "account_overview": { "name": "Обзор" },
+      "total_repos": { "name": "Репозитории" },
+      "total_downloads": { "name": "Всего загрузок" },
+      "total_stars": { "name": "Всего звезд" },
+      "total_forks": { "name": "Всего форков" },
+      "total_commits": { "name": "Всего коммитов" },
+      "account_open_prs": { "name": "Открытые PR" },
+      "account_open_issues": { "name": "Открытые задачи" },
+      "followers": { "name": "Подписчики" },
+      "rate_limit_remaining": { "name": "Остаток лимита API" },
+      "repo_overview": { "name": "Обзор" },
+      "commits": { "name": "Коммиты" },
+      "downloads": { "name": "Загрузки" },
+      "stars": { "name": "Звезды" },
+      "open_prs": { "name": "Открытые PR" },
+      "open_issues": { "name": "Открытые задачи" },
+      "actions_status": { "name": "Статус Actions" },
+      "views_14d": { "name": "Просмотры (14д)" },
+      "merged_prs": { "name": "Объединенные PR" },
+      "closed_prs": { "name": "Закрытые PR" },
+      "total_prs": { "name": "Всего PR" },
+      "closed_issues": { "name": "Закрытые задачи" },
+      "total_issues": { "name": "Всего задач" },
+      "forks": { "name": "Форки" },
+      "watchers": { "name": "Наблюдатели" },
+      "releases_count": { "name": "Релизы" },
+      "open_discussions": { "name": "Открытые обсуждения" },
+      "actions_success_rate": { "name": "Успешность Actions" },
+      "unique_visitors_14d": { "name": "Уникальные посетители (14д)" },
+      "clones_14d": { "name": "Клонирования (14д)" },
+      "unique_cloners_14d": { "name": "Уникальные клонировщики (14д)" }
+    }
+  }
+}

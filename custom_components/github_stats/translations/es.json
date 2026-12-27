@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar GitHub Stats",
+        "description": "Ingresa un usuario de GitHub (o URL de perfil) y opcionalmente un Personal Access Token para métricas GraphQL, mayor límite de API, repositorios privados y estadísticas de tráfico.",
+        "data": {
+          "username": "Usuario o URL de GitHub",
+          "token": "Token de API de GitHub (opcional)",
+          "include_private": "Incluir repositorios privados",
+          "include_actions": "Obtener estado de GitHub Actions",
+          "include_traffic": "Obtener estadísticas de tráfico (14 días)",
+          "scan_interval": "Intervalo de actualización (horas)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautenticar GitHub Stats",
+        "description": "Tu token de API de GitHub para {username} ya no es válido. Ingresa un nuevo token o déjalo vacío para usar el límite público REST.",
+        "data": {
+          "token": "Token de API de GitHub"
+        }
+      }
+    },
+    "error": {
+      "invalid_username": "Usuario o URL de GitHub no válido.",
+      "invalid_auth": "Token de API de GitHub inválido o expirado.",
+      "user_not_found": "Usuario de GitHub no encontrado.",
+      "rate_limit": "Se superó el límite de la API de GitHub. Intenta más tarde o configura un token.",
+      "cannot_connect": "No se pudo conectar con la API de GitHub."
+    },
+    "abort": {
+      "already_configured": "Esta cuenta de GitHub ya está configurada.",
+      "reauth_successful": "Token de GitHub actualizado correctamente."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de GitHub Stats",
+        "description": "Ajusta el intervalo de actualización, métricas opcionales y filtros de repositorios.",
+        "data": {
+          "scan_interval": "Intervalo de actualización (horas)",
+          "include_private": "Incluir repositorios privados",
+          "include_actions": "Obtener estado de GitHub Actions",
+          "include_traffic": "Obtener estadísticas de tráfico (14 días)",
+          "exclude_forks": "Excluir repositorios fork",
+          "exclude_archived": "Excluir repositorios archivados",
+          "repositories": "Seguir solo repositorios específicos (separados por coma)"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Actualizar GitHub Stats",
+      "description": "Ejecuta una actualización inmediata de las estadísticas de GitHub para una o todas las cuentas configuradas.",
+      "fields": {
+        "entry_id": {
+          "name": "ID de entrada de configuración",
+          "description": "ID opcional de la cuenta a actualizar. Si se omite, se actualizan todas."
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": { "name": "Actualizar" }
+    },
+    "sensor": {
+      "account_overview": { "name": "Resumen" },
+      "total_repos": { "name": "Repositorios" },
+      "total_downloads": { "name": "Descargas totales" },
+      "total_stars": { "name": "Estrellas totales" },
+      "total_forks": { "name": "Forks totales" },
+      "total_commits": { "name": "Commits totales" },
+      "account_open_prs": { "name": "PRs abiertos" },
+      "account_open_issues": { "name": "Issues abiertos" },
+      "followers": { "name": "Seguidores" },
+      "rate_limit_remaining": { "name": "Límite de API restante" },
+      "repo_overview": { "name": "Resumen" },
+      "commits": { "name": "Commits" },
+      "downloads": { "name": "Descargas" },
+      "stars": { "name": "Estrellas" },
+      "open_prs": { "name": "PRs abiertos" },
+      "open_issues": { "name": "Issues abiertos" },
+      "actions_status": { "name": "Estado de Actions" },
+      "views_14d": { "name": "Vistas (14d)" },
+      "merged_prs": { "name": "PRs mergeados" },
+      "closed_prs": { "name": "PRs cerrados" },
+      "total_prs": { "name": "PRs totales" },
+      "closed_issues": { "name": "Issues cerrados" },
+      "total_issues": { "name": "Issues totales" },
+      "forks": { "name": "Forks" },
+      "watchers": { "name": "Observadores" },
+      "releases_count": { "name": "Releases" },
+      "open_discussions": { "name": "Discusiones abiertas" },
+      "actions_success_rate": { "name": "Tasa de éxito de Actions" },
+      "unique_visitors_14d": { "name": "Visitantes únicos (14d)" },
+      "clones_14d": { "name": "Clones (14d)" },
+      "unique_cloners_14d": { "name": "Clonadores únicos (14d)" }
+    }
+  }
+}

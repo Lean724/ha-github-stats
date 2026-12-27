@@ -1,0 +1,41 @@
+const en = {
+  card: {
+    default_title: 'GitHub Downloads',
+    total_downloads: 'Total downloads',
+    other: 'Other',
+    no_entity: 'Select a GitHub Stats account overview sensor to display the Sankey diagram.',
+    entity_unavailable: 'Selected entity is unavailable.',
+    no_downloads: 'No release downloads recorded yet.',
+    hover_hint: 'Hover a node or flow for details.',
+    downloads_suffix: 'downloads',
+    column_total: 'Total',
+    column_repos: 'Repositories',
+    column_versions: 'Versions',
+  },
+  editor: {
+    entity: 'Account overview sensor',
+    entity_helper: 'Select the GitHub Stats Overview sensor for the account.',
+    title: 'Card title',
+    title_helper: 'Optional custom header title.',
+    show_versions: 'Show release versions column',
+    hide_zero_downloads: 'Hide repositories with 0 downloads',
+    max_repos: 'Maximum repositories shown',
+    max_releases_per_repo: 'Maximum versions per repository',
+    color_scheme: 'Color palette',
+    scheme_github: 'GitHub',
+    scheme_ocean: 'Ocean',
+    scheme_vibrant: 'Vibrant',
+    scheme_monochrome: 'Monochrome',
+    section_card_actions: 'Card actions',
+    section_repo_actions: 'Repository node actions',
+    tap_action: 'Tap action',
+    double_tap_action: 'Double tap action',
+    hold_action: 'Hold action',
+    repo_tap_action: 'Repository tap action',
+    repo_double_tap_action: 'Repository double tap action',
+    repo_hold_action: 'Repository hold action',
+  },
+};
+
+export type TranslationSchema = typeof en;
+export default en;
